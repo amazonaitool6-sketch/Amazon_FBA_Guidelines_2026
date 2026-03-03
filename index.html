@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon FBA — Rule & Product Selection 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8902A;
+    --gold-light: #f5d98a;
+    --navy: #1B3A6B;
+    --navy-deep: #0f2447;
+    --cream: #fdf9f3;
+    --cream-dark: #f0e9db;
+    --text: #1a1a2e;
+    --text-muted: #6b6b80;
+    --success: #1a6b3c;
+    --success-bg: #eaf5ef;
+    --danger: #8B0000;
+    --danger-bg: #fff0f0;
+    --border: #ddd5c8;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--navy-deep);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,144,42,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    border: 1px solid rgba(200,144,42,0.35);
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  .cover-emoji {
+    font-size: 52px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s ease forwards;
+  }
+
+  .cover-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 80px);
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s ease forwards;
+  }
+
+  .cover-subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s ease forwards;
+  }
+
+  .cover-italic {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s ease forwards;
+  }
+
+  .cover-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.7s ease forwards;
+  }
+
+  .cover-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s ease forwards;
+  }
+
+  .cover-internal {
+    position: absolute;
+    bottom: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 32px 80px;
+  }
+
+  /* ── EXEC SUMMARY ── */
+  .exec-summary {
+    background: var(--navy-deep);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .exec-summary::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(200,144,42,0.08);
+  }
+  .exec-summary h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .exec-summary p {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .critical-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(200,144,42,0.15);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .critical-banner span:first-child { font-size: 18px; margin-top: 1px; }
+  .critical-banner p { margin: 0; color: var(--gold-light); font-weight: 500; font-size: 13px; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 52px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--cream-dark);
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--white);
+    background: var(--navy);
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+  }
+
+  .sub-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+    margin: 20px 0 10px;
+    text-transform: uppercase;
+  }
+
+  p.body { font-size: 14px; color: var(--text); margin-bottom: 12px; line-height: 1.75; }
+
+  /* ── TABLE ── */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .styled-table thead tr {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .styled-table th {
+    padding: 13px 18px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  .styled-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--cream-dark);
+    color: var(--text);
+  }
+  .styled-table tbody tr:nth-child(even) { background: var(--cream-dark); }
+  .styled-table tbody tr:last-child td { border-bottom: none; }
+  .styled-table tbody tr:hover { background: rgba(200,144,42,0.07); transition: background 0.2s; }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    padding: 10px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+  }
+  .checklist li:hover { border-color: var(--gold); }
+  .checklist li .icon { flex-shrink: 0; margin-top: 1px; }
+
+  /* ── BULLET LIST ── */
+  .bullets { list-style: none; margin: 10px 0 16px; display: flex; flex-direction: column; gap: 6px; }
+  .bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .bullets li:last-child { border-bottom: none; }
+  .bullets li::before {
+    content: '▸';
+    color: var(--gold);
+    font-size: 12px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── SPLIT CARDS ── */
+  .split-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .card-allow {
+    background: var(--success-bg);
+    border: 1.5px solid #a8d8bb;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card-deny {
+    background: var(--danger-bg);
+    border: 1.5px solid #f0b8b8;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .card-allow .card-label { color: var(--success); }
+  .card-deny .card-label { color: var(--danger); }
+  .card-allow p, .card-deny p { font-size: 13px; line-height: 1.6; }
+  .card-allow p { color: #1a4a2e; }
+  .card-deny p  { color: #5a1010; }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--danger-bg);
+    border: 1.5px solid #f0b8b8;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 14px 0;
+  }
+  .warning-box .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .warning-box .text strong { display: block; font-size: 13px; color: var(--danger); letter-spacing: 0.5px; margin-bottom: 4px; }
+  .warning-box .text p { font-size: 13px; color: #5a1010; line-height: 1.65; margin: 0; }
+
+  /* ── STEP LIST ── */
+  .steps { list-style: none; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 1px;
+  }
+
+  /* ── BENEFITS GRID ── */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .benefit-chip {
+    background: var(--success-bg);
+    border: 1px solid #a8d8bb;
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--success);
+  }
+
+  /* ── REMINDERS GRID ── */
+  .reminders-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .reminder-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    border-top: 3px solid var(--navy);
+  }
+  .reminder-card .r-icon { font-size: 22px; margin-bottom: 8px; }
+  .reminder-card .r-title { font-weight: 700; font-size: 13px; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .reminder-card .r-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── SUCCESS BOX ── */
+  .success-box {
+    background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 52px;
+    color: white;
+  }
+  .success-box .tick { font-size: 36px; margin-bottom: 12px; }
+  .success-box h3 { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--gold); margin-bottom: 12px; }
+  .success-box p { font-size: 14px; color: rgba(255,255,255,0.7); max-width: 500px; margin: 0 auto 20px; line-height: 1.75; }
+  .footer-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 1.5px; }
+
+  /* ── NOTE ── */
+  .note {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 8px;
+    padding-left: 12px;
+    border-left: 3px solid var(--gold-light);
+  }
+
+  .tool-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--cream-dark);
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+
+  @media (max-width: 600px) {
+    .split-cards, .benefits-grid, .reminders-grid { grid-template-columns: 1fr; }
+    .main { padding: 40px 20px 60px; }
+    .exec-summary { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">2026 Edition</div>
+  <div class="cover-emoji">📦</div>
+  <h1 class="cover-title">AMAZON FBA</h1>
+  <h2 class="cover-subtitle">RULE & PRODUCT SELECTION</h2>
+  <p class="cover-italic">& Best Practices</p>
+  <div class="cover-divider"></div>
+  <p class="cover-tagline">Maximize Profitability · Minimize Storage Costs</p>
+  <span class="cover-internal">FOR INTERNAL USE ONLY</span>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- EXEC SUMMARY -->
+  <div class="exec-summary">
+    <h2>📋 Executive Summary</h2>
+    <p>This comprehensive guide outlines essential rules and best practices for managing Amazon FBA operations in 2026. These guidelines are designed to maximize profitability, minimize storage costs, and ensure smooth inventory management.</p>
+    <div class="critical-banner">
+      <span>⚠️</span>
+      <p>CRITICAL: All FBA operations must comply with these guidelines to maintain operational efficiency and profitability.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Product Selection Criteria</h2>
+    </div>
+
+    <p class="sub-title">1.1 Base Rule: FBM-Proven Products Only</p>
+    <p class="body">Only select products that have already demonstrated consistent sales performance under the FBM (Fulfilled by Merchant) model.</p>
+
+    <p class="sub-title">✓ Eligibility Checklist</p>
+    <p class="body">Before creating an FBA listing, verify that the product meets <strong>ALL</strong> of the following criteria:</p>
+
+    <table class="styled-table">
+      <thead><tr><th>Criteria</th><th>Requirement</th></tr></thead>
+      <tbody>
+        <tr><td>⭐ Customer Rating</td><td>3.5 stars or above</td></tr>
+        <tr><td>📦 Sales Performance</td><td>Minimum 1 unit sold in last 30 days</td></tr>
+        <tr><td>💰 Net Margin</td><td>45% or above</td></tr>
+        <tr><td>📊 Stock Level</td><td>Above 20 units available</td></tr>
+      </tbody>
+    </table>
+    <p class="note">📌 Sales performance must be verified using Amazon Business Reports.</p>
+
+    <p class="sub-title" style="margin-top:28px;">1.2 New or Low-Volume Products</p>
+    <p class="body">For products that are new or have low sales volume:</p>
+    <ul class="bullets">
+      <li><strong>Test Quantity:</strong> Send only 1–2 units for initial testing</li>
+      <li><strong>Minimum Review Requirement:</strong> At least 1 customer rating required</li>
+      <li><strong>No Bulk Launches:</strong> Avoid large quantities of untested SKUs</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">FBA Fee Management</h2>
+    </div>
+
+    <p class="sub-title">2.1 Fee Evaluation & Optimization</p>
+    <p class="body">Select products strategically to minimize FBA fulfillment fees while maintaining profitability.</p>
+
+    <div class="split-cards">
+      <div class="card-allow">
+        <div class="card-label">✓ Preferred</div>
+        <p><strong>Standard-Size</strong><br>Standard dimensions — ideal for FBA</p>
+      </div>
+      <div class="card-deny">
+        <div class="card-label">✗ Avoid</div>
+        <p><strong>Oversized Tier</strong><br>Higher size tiers — significantly increases fees</p>
+      </div>
+    </div>
+
+    <div class="tool-note">🔧 <strong>Tool:</strong> Always verify fees using the official FBA Rate Card.</div>
+
+    <p class="sub-title" style="margin-top:24px;">2.2 Weight & Dimension Accuracy</p>
+    <div class="warning-box">
+      <span class="icon">⚠️</span>
+      <div class="text">
+        <strong>CRITICAL REQUIREMENT</strong>
+        <p>Amazon calculates fulfillment and storage fees based solely on product dimensions and weight. Inaccurate measurements lead to higher unexpected fees, fee disputes and reconciliation issues, and reduced profit margins.</p>
+      </div>
+    </div>
+
+    <p class="sub-title">✓ Measurement Checklist</p>
+    <ol class="steps">
+      <li><span class="step-num">1</span> <div><strong>Product Level:</strong> Physically measure dimensions (L × W × H) and weight</div></li>
+      <li><span class="step-num">2</span> <div><strong>Carton Level:</strong> Reconfirm measurements at carton/package level</div></li>
+      <li><span class="step-num">3</span> <div><strong>System Entry:</strong> Double-check all values before creating shipment</div></li>
+      <li><span class="step-num">4</span> <div><strong>Verification:</strong> Review Amazon's cubiscan results after receiving</div></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Pricing Strategy</h2>
+    </div>
+
+    <p class="sub-title">3.1 FBA Price Alignment</p>
+    <div class="split-cards">
+      <div class="card-allow">
+        <div class="card-label">✓ Allowed</div>
+        <p>FBA Price = FBM Price<br><em>(or up to £1 lower)</em></p>
+      </div>
+      <div class="card-deny">
+        <div class="card-label">✗ Not Allowed</div>
+        <p>FBA Price &gt;£1 lower<br><em>(unless margin maintained)</em></p>
+      </div>
+    </div>
+
+    <p class="sub-title" style="margin-top:20px;">Mandatory Requirements</p>
+    <ul class="bullets">
+      <li><strong>Minimum Net Margin:</strong> Must maintain 45% net margin after FBA fees</li>
+      <li><strong>Fee Inclusion:</strong> Account for fulfillment and storage fees</li>
+      <li><strong>Regular Monitoring:</strong> Weekly price checks for Buy Box competitiveness</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Shipment Planning & Logistics</h2>
+    </div>
+
+    <p class="sub-title">4.1 Shipment Frequency</p>
+    <p class="body">📅 Shipping Schedule</p>
+    <ul class="bullets">
+      <li><strong>Frequency:</strong> Ship daily OR based on previous week's FBM sales performance</li>
+      <li><strong>Quantity Strategy:</strong> Avoid excessive quantities in single shipments</li>
+      <li><strong>Goal:</strong> High sell-through, not high storage</li>
+    </ul>
+
+    <p class="sub-title">4.2 Inventory Quantity Planning</p>
+    <p class="body">📊 Planning Guidelines</p>
+    <ul class="bullets">
+      <li><strong>Inventory Duration:</strong> Plan for 1–2 weeks maximum</li>
+      <li><strong>Data Sources:</strong> FBM sales data, expense & velocity reports</li>
+      <li><strong>Avoid Overstocking:</strong> Prevents excess fees and cash flow issues</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Quality Control & Feedback</h2>
+    </div>
+
+    <p class="sub-title">5.1 Customer Feedback Monitoring</p>
+    <ol class="steps">
+      <li><span class="step-num">1</span> <div><strong>Frequency:</strong> Check reviews weekly (minimum)</div></li>
+      <li><span class="step-num">2</span> <div><strong>Focus Areas:</strong> Negative reviews and repeated complaints</div></li>
+      <li><span class="step-num">3</span> <div><strong>Action Items:</strong> Improve quality, adjust shipments, reduce returns</div></li>
+      <li><span class="step-num">4</span> <div><strong>Documentation:</strong> Track issues and implement corrections</div></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">FBA Listing Creation</h2>
+    </div>
+
+    <div class="warning-box">
+      <span class="icon">⛔</span>
+      <div class="text">
+        <strong>CRITICAL WARNING</strong>
+        <p>Do NOT convert existing FBM listings directly to FBA! This can cause listing issues and loss of sales history.</p>
+      </div>
+    </div>
+
+    <p class="sub-title">✓ Correct Step-by-Step Process</p>
+    <ol class="steps">
+      <li><span class="step-num">1</span> Navigate to existing FBM listing</li>
+      <li><span class="step-num">2</span> Click <strong>Add Another Condition</strong> option</li>
+      <li><span class="step-num">3</span> Select <strong>"Amazon will dispatch and provide customer service (FBA)"</strong> → Complete FBA listing details</li>
+      <li><span class="step-num">4</span> Verify pricing and inventory settings</li>
+    </ol>
+
+    <p class="sub-title" style="margin-top:20px;">💡 Benefits of This Approach</p>
+    <div class="benefits-grid">
+      <div class="benefit-chip">✓ Reduces listing risk</div>
+      <div class="benefit-chip">✓ Preserves reviews</div>
+      <div class="benefit-chip">✓ Both FBM/FBA</div>
+      <div class="benefit-chip">✓ Easy switching</div>
+    </div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Pre-Launch Checklist</h2>
+    </div>
+    <p class="body">Complete this checklist before creating any FBA listing:</p>
+    <ul class="checklist">
+      <li><span class="icon">☐</span> Product has 3.5+ star rating</li>
+      <li><span class="icon">☐</span> At least 1 unit sold in last 30 days (verified in Business Reports)</li>
+      <li><span class="icon">☐</span> Net margin is 45% or above (after FBA fees)</li>
+      <li><span class="icon">☐</span> Stock level above 20 units</li>
+      <li><span class="icon">☐</span> FBA fees verified using official Rate Card</li>
+      <li><span class="icon">☐</span> Weight and dimensions physically verified and accurate</li>
+      <li><span class="icon">☐</span> FBA price set correctly (equal to or max £1 below FBM price)</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 8 -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Key Reminders</h2>
+    </div>
+    <div class="reminders-grid">
+      <div class="reminder-card">
+        <div class="r-icon">📊</div>
+        <div class="r-title">Data-Driven Decisions</div>
+        <div class="r-text">Base all FBA decisions on actual sales data and performance metrics.</div>
+      </div>
+      <div class="reminder-card">
+        <div class="r-icon">💰</div>
+        <div class="r-title">Profit Protection</div>
+        <div class="r-text">Never compromise on the 45% minimum net margin requirement.</div>
+      </div>
+      <div class="reminder-card">
+        <div class="r-icon">📦</div>
+        <div class="r-title">Inventory Optimization</div>
+        <div class="r-text">Focus on high sell-through rates over large storage volumes.</div>
+      </div>
+      <div class="reminder-card">
+        <div class="r-icon">🔍</div>
+        <div class="r-title">Continuous Monitoring</div>
+        <div class="r-text">Review metrics, feedback, and fee changes regularly.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-box">
+    <div class="tick">✅</div>
+    <h3>SUCCESS FORMULA</h3>
+    <p>Strict adherence to these guidelines ensures sustainable FBA profitability, operational excellence, and long-term business growth.</p>
+    <div class="footer-meta">AMAZON FBA BUSINESS GUIDELINES 2026 · FOR INTERNAL USE ONLY · LAST UPDATED: FEBRUARY 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
